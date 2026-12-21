@@ -1,0 +1,423 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f3eddf">
+<title>The Daily Edition — Mote's Morning Transmission</title>
+<style>
+:root {
+  --paper: #f3eddf;
+  --ink: #252820;
+  --muted: #77766b;
+  --line: #c9c1ae;
+  --accent: #657b68;
+  --orange: #bd7955;
+  --card: #faf7ef;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif;
+}
+button, textarea { font: inherit; }
+button { cursor: pointer; }
+header {
+  max-width: 1200px;
+  margin: auto;
+  padding: 24px 28px 0;
+}
+.topline {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font: 11px Arial, sans-serif;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.masthead {
+  text-align: center;
+  padding: 22px 0 16px;
+  border-bottom: 3px double var(--ink);
+}
+.masthead h1 {
+  margin: 0;
+  font-size: clamp(35px, 7vw, 70px);
+  font-weight: normal;
+  letter-spacing: -3px;
+}
+.masthead p {
+  margin: 9px 0 0;
+  font: 11px Arial, sans-serif;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 25px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+nav button {
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: 11px Arial, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+nav button:hover { color: var(--accent); }
+main {
+  max-width: 1200px;
+  margin: auto;
+  padding: 24px 28px 60px;
+}
+.datebar {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  font: 11px Arial, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--muted);
+  padding-bottom: 15px;
+}
+.hero {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 18px;
+  margin-bottom: 22px;
+}
+.hero-story, .mote-card, .section-card, .feature {
+  background: var(--card);
+  border: 1px solid var(--line);
+}
+.hero-story { padding: 28px; }
+.kicker {
+  font: 10px Arial, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--accent);
+}
+.hero-story h2 {
+  font-size: clamp(28px, 4vw, 46px);
+  line-height: 1.05;
+  font-weight: normal;
+  margin: 13px 0;
+}
+.hero-story p { line-height: 1.6; color: #55564d; }
+.mote-card {
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  justify-content: center;
+}
+.pixel-mote {
+  font-family: monospace;
+  white-space: pre;
+  color: var(--accent);
+  font-size: clamp(15px, 2.5vw, 23px);
+  line-height: 1.15;
+  margin: 12px 0;
+}
+.mote-card h3 { font-size: 23px; margin: 5px 0; font-weight: normal; }
+.mote-card p { color: var(--muted); font-size: 14px; line-height: 1.5; }
+.action {
+  background: var(--accent);
+  color: white;
+  border: 0;
+  padding: 10px 17px;
+  font: 11px Arial, sans-serif;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.action:hover { background: #465c49; }
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: 2px solid var(--ink);
+  margin: 30px 0 15px;
+  padding-bottom: 8px;
+}
+.section-heading h2 { font-size: 24px; font-weight: normal; margin: 0; }
+.section-heading span {
+  font: 10px Arial, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--muted);
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 13px;
+}
+.section-card {
+  padding: 19px;
+  min-height: 145px;
+  text-align: left;
+  color: var(--ink);
+  transition: transform .15s, border-color .15s;
+}
+.section-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+}
+.section-card .symbol { font-size: 23px; }
+.section-card h3 { font-size: 21px; font-weight: normal; margin: 10px 0 5px; }
+.section-card p { color: var(--muted); font-size: 13px; line-height: 1.4; margin: 0; }
+.feature-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.feature { padding: 22px; }
+.feature h3 { font-weight: normal; font-size: 23px; margin: 8px 0; }
+.feature p { line-height: 1.5; color: #5e5d54; }
+.feature button { margin-top: 8px; }
+.page { display: none; }
+.page.active { display: block; }
+.back {
+  border: 0;
+  background: none;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font: 11px Arial, sans-serif;
+  padding: 0 0 18px;
+}
+.article {
+  background: var(--card);
+  border: 1px solid var(--line);
+  padding: clamp(20px, 5vw, 42px);
+}
+.article h2 { font-size: clamp(30px, 5vw, 48px); font-weight: normal; margin: 10px 0; }
+.article p { line-height: 1.75; max-width: 720px; }
+textarea {
+  width: 100%;
+  min-height: 150px;
+  padding: 13px;
+  background: #fffdf7;
+  border: 1px solid var(--line);
+  resize: vertical;
+}
+.small-note { color: var(--muted); font: 11px Arial, sans-serif; }
+footer {
+  border-top: 3px double var(--ink);
+  padding: 20px;
+  text-align: center;
+  color: var(--muted);
+  font: 10px Arial, sans-serif;
+  letter-spacing: 2px;
+}
+@media(max-width:700px) {
+  header { padding: 18px 16px 0; }
+  main { padding: 18px 16px 45px; }
+  .hero { grid-template-columns: 1fr; }
+  .grid { grid-template-columns: repeat(2, 1fr); }
+  .feature-grid { grid-template-columns: 1fr; }
+  nav { gap: 12px 16px; }
+}
+@media(max-width:420px) {
+  .grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="topline">
+    <span>Independent transmissions from the cosmos</span>
+    <span>Vol. 001 · No. 001</span>
+  </div>
+  <div class="masthead">
+    <h1>The Daily Edition</h1>
+    <p>Mote's Morning Transmission</p>
+  </div>
+  <nav>
+    <button onclick="showPage('home')">Front Page</button>
+    <button onclick="showPage('world')">World Desk</button>
+    <button onclick="showPage('discovery')">Discovery Lab</button>
+    <button onclick="showPage('body')">Human Body</button>
+    <button onclick="showPage('earth')">Beyond Earth</button>
+    <button onclick="showPage('screen')">Screen Room</button>
+  </nav>
+</header>
+
+<main>
+  <section id="home" class="page active">
+    <div class="datebar">
+      <span id="today"></span>
+      <span>Good morning, Earthling.</span>
+    </div>
+    <div class="hero">
+      <div class="hero-story">
+        <div class="kicker">Welcome to your morning edition</div>
+        <h2>A little curiosity goes a long way.</h2>
+        <p>Your daily window into science, medicine, our planet, and everything happening beyond it. Take a look around. There's always something worth discovering.</p>
+        <p class="small-note">THE UNIVERSE IS RATHER BUSY TODAY.</p>
+      </div>
+      <div class="mote-card">
+        <div class="kicker">Your correspondent in the cosmos</div>
+        <div class="pixel-mote">    ▄▄▄▄
+  ▄██████▄
+ █ ▄ ██ ▄ █
+ █   ▀▀   █
+  ▀▄ ▄▄▄▄▀
+    ▀▀▀▀</div>
+        <h3>Hello, I'm Mote.</h3>
+        <p id="mote-message">I found something interesting out there. Want to explore?</p>
+        <button class="action" onclick="moteCheckin()">Check in with Mote</button>
+      </div>
+    </div>
+
+    <div class="section-heading">
+      <h2>Today's Dispatches</h2><span>Choose your destination</span>
+    </div>
+    <div class="grid">
+      <button class="section-card" onclick="showPage('world')">
+        <div class="symbol">✉</div><h3>World Desk</h3>
+        <p>News, people, and happenings across the globe.</p>
+      </button>
+      <button class="section-card" onclick="showPage('discovery')">
+        <div class="symbol">✳</div><h3>Discovery Lab</h3>
+        <p>Biology, nature, research, and curious discoveries.</p>
+      </button>
+      <button class="section-card" onclick="showPage('body')">
+        <div class="symbol">♡</div><h3>Human Body</h3>
+        <p>Medicine, health, hormones, and the science of us.</p>
+      </button>
+      <button class="section-card" onclick="showPage('earth')">
+        <div class="symbol">✧</div><h3>Beyond Earth</h3>
+        <p>Space, astronomy, NASA, and the great unknown.</p>
+      </button>
+      <button class="section-card" onclick="showPage('gazette')">
+        <div class="symbol">⌂</div><h3>Earthling Gazette</h3>
+        <p>Texas, culture, wildlife, and life closer to home.</p>
+      </button>
+      <button class="section-card" onclick="showPage('screen')">
+        <div class="symbol">▣</div><h3>The Screen Room</h3>
+        <p>New shows, returning favorites, and streaming premieres.</p>
+      </button>
+      <button class="section-card" onclick="showPage('curious')">
+        <div class="symbol">?</div><h3>The Curious Corner</h3>
+        <p>One wonderfully unexpected fact every day.</p>
+      </button>
+      <button class="section-card" onclick="showPage('puzzle')">
+        <div class="symbol">⌘</div><h3>Puzzle Transmission</h3>
+        <p>A little brain exercise from Mote's desk.</p>
+      </button>
+      <button class="section-card" onclick="showPage('map')">
+        <div class="symbol">⌖</div><h3>Exploration Map</h3>
+        <p>Follow Mote's travels through the universe.</p>
+      </button>
+    </div>
+
+    <div class="section-heading">
+      <h2>From Mote's Desk</h2><span>Companion corner</span>
+    </div>
+    <div class="feature-grid">
+      <div class="feature">
+        <div class="kicker">Daily challenge</div>
+        <h3>Today's Puzzle</h3>
+        <p>What has cities but no houses, forests but no trees, and rivers but no water?</p>
+        <button class="action" onclick="showPage('puzzle')">Solve the puzzle</button>
+      </div>
+      <div class="feature">
+        <div class="kicker">Field notes</div>
+        <h3>A new specimen awaits.</h3>
+        <p>Mote has been collecting peculiar things on the journey. Visit the archive to see what's been found.</p>
+        <button class="action" onclick="showPage('specimens')">Open specimen archive</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="world" class="page">
+    <button class="back" onclick="showPage('home')">← Front page</button>
+    <div class="article"><div class="kicker">Section 01 · World Desk</div><h2>The world, in perspective.</h2><p>A place for the stories shaping our world: international developments, thoughtful reporting, and the people behind the headlines.</p><p>Future editions will bring in current headlines and short summaries from reliable news sources, with links to read the original reporting.</p></div>
+  </section>
+  <section id="discovery" class="page">
+    <button class="back" onclick="showPage('home')">← Front page</button>
+    <div class="article"><div class="kicker">Section 02 · Discovery Lab</div><h2>Curiosity is a scientific instrument.</h2><p>Research, biology, nutrition, animals, and the remarkable experiments helping us understand the natural world.</p><p>Future editions will feature new discoveries, research summaries, and links to the original studies.</p></div>
+  </section>
+  <section id="body" class="page">
+    <button class="back" onclick="showPage('home')">← Front page</button>
+    <div class="article"><div class="kicker">Section 03 · Human Body</div><h2>The extraordinary biology of being human.</h2><p>Medicine, endocrinology, women's health, physiology, and clinical research. A little science for understanding the body we live in.</p><p>Future editions will include accessible explanations of new medical research and links to the original publications.</p></div>
+  </section>
+  <section id="earth" class="page">
+    <button class="back" onclick="showPage('home')">← Front page</button>
+    <div class="article"><div class="kicker">Section 04 · Beyond Earth</div><h2>Somewhere, something is orbiting.</h2><p>Spaceflight, NASA missions, astronomy, planets, stars, and the mysteries beyond our atmosphere.</p><p>Future editions will bring mission updates, celestial events, and discoveries from across the cosmos.</p></div>
+  </section>
+  <section id="gazette" class="page">
+    <button class="back" onclick="showPage('home')">← Front page</button>
+    <div class="article"><div class="kicker">Section 05 · Earthling Gazette</div><h2>News from our little corner of Earth.</h2><p>Texas stories, local happenings, culture, nature, and the interesting things happening closer to home.</p></div>
+  </section>
+  <section id="screen" class="page">
+    <button class="back" onclick="showPage('home')">← Front page</button>
+    <div class="article"><div class="kicker">Section 06 · The Screen Room</div><h2>Now showing in the streaming universe.</h2><p>New series, returning seasons, release dates, and recommendations across Netflix, HBO Max, Hulu, Disney+, Apple TV+, Prime Video, Peacock, and Paramount+.</p><p>Future editions will include premiere dates, platforms, genres, and spoiler-free descriptions.</p></div>
+  </section>
+  <section id="curious" class="page">
+    <button class="back" onclick="showPage('home')">← Front page</button>
+    <div class="article"><div class="kicker">Section 07 · The Curious Corner</div><h2>A small fact for a big universe.</h2><p>Every edition gets one genuinely fascinating fact from science, history, nature, food, archaeology, or somewhere unexpected.</p><p><strong>Mote says:</strong> The universe is full of things that sound made up. I intend to investigate all of them.</p></div>
+  </section>
+  <section id="puzzle" class="page">
+    <button class="back" onclick="showPage('home')">← Front page</button>
+    <div class="article"><div class="kicker">Section 08 · Puzzle Transmission</div><h2>Can you crack the transmission?</h2><p>What has cities but no houses, forests but no trees, and rivers but no water?</p><button class="action" onclick="document.getElementById('answer').style.display='block'">Reveal answer</button><p id="answer" style="display:none"><strong>A map!</strong> Mote is impressed.</p></div>
+  </section>
+  <section id="specimens" class="page">
+    <button class="back" onclick="showPage('home')">← Front page</button>
+    <div class="article"><div class="kicker">Mote's Collection</div><h2>Specimen Archive</h2><p>Your collection is waiting to be filled with curious finds from Mote's travels.</p><p>First specimen: <strong>Stardust Pebble</strong> — a tiny reminder that even the smallest things have a story.</p></div>
+  </section>
+  <section id="map" class="page">
+    <button class="back" onclick="showPage('home')">← Front page</button>
+    <div class="article"><div class="kicker">Mote's Travels</div><h2>Exploration Map</h2><p>Current location: The Little Spaceship.</p><p>Next destination: The Nebula Gardens.</p><p class="small-note">More destinations will appear as Mote explores.</p></div>
+  </section>
+  <section id="journal" class="page">
+    <button class="back" onclick="showPage('home')">← Front page</button>
+    <div class="article"><div class="kicker">Mote's Personal Journal</div><h2>Field Notes from the Cosmos</h2><p>Write a note from Mote's latest adventure. Your entry is saved in this browser.</p><textarea id="journalText" placeholder="Dear diary..."></textarea><br><br><button class="action" onclick="saveJournal()">Save journal entry</button><p id="saved" class="small-note"></p></div>
+  </section>
+</main>
+<footer>THE DAILY EDITION · TRANSMITTED WITH CURIOSITY · EST. 2026</footer>
+
+<script>
+const date = new Date();
+document.getElementById("today").textContent =
+  date.toLocaleDateString(undefined, {weekday:"long", year:"numeric", month:"long", day:"numeric"});
+
+function showPage(id) {
+  document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+  const page = document.getElementById(id);
+  if (page) page.classList.add("active");
+  window.scrollTo({top:0, behavior:"smooth"});
+  if (id === "journal") {
+    document.getElementById("journalText").value =
+      localStorage.getItem("moteJournal") || "";
+  }
+}
+function moteCheckin() {
+  const messages = [
+    "I found a peculiar little star today. It reminded me of you.",
+    "Do you think planets ever get lonely?",
+    "I added something shiny to the spaceship. Don't ask where I found it.",
+    "Today's mission: discover something wonderful.",
+    "I have a feeling there's something interesting just around the corner."
+  ];
+  document.getElementById("mote-message").textContent =
+    messages[Math.floor(Math.random() * messages.length)];
+}
+function saveJournal() {
+  localStorage.setItem("moteJournal", document.getElementById("journalText").value);
+  document.getElementById("saved").textContent = "Entry saved. Mote says thank you.";
+}
+</script>
+</body>
+</html>
