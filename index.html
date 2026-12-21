@@ -369,14 +369,100 @@ footer {
     <button class="back" onclick="showPage('home')">← Front page</button>
     <div class="article"><div class="kicker">Section 07 · The Curious Corner</div><h2>A small fact for a big universe.</h2><p>Every edition gets one genuinely fascinating fact from science, history, nature, food, archaeology, or somewhere unexpected.</p><p><strong>Mote says:</strong> The universe is full of things that sound made up. I intend to investigate all of them.</p></div>
   </section>
-  <section id="puzzle" class="page">
-    <button class="back" onclick="showPage('home')">← Front page</button>
-    <div class="article"><div class="kicker">Section 08 · Puzzle Transmission</div><h2>Can you crack the transmission?</h2><p>What has cities but no houses, forests but no trees, and rivers but no water?</p><button class="action" onclick="document.getElementById('answer').style.display='block'">Reveal answer</button><p id="answer" style="display:none"><strong>A map!</strong> Mote is impressed.</p></div>
-  </section>
-  <section id="specimens" class="page">
-    <button class="back" onclick="showPage('home')">← Front page</button>
-    <div class="article"><div class="kicker">Mote's Collection</div><h2>Specimen Archive</h2><p>Your collection is waiting to be filled with curious finds from Mote's travels.</p><p>First specimen: <strong>Stardust Pebble</strong> — a tiny reminder that even the smallest things have a story.</p></div>
-  </section>
+ <section id="puzzle" class="page">
+  <button class="back" onclick="showPage('home')">← Front page</button>
+
+  <div class="article puzzle-desk">
+    <div class="kicker">Mote's daily brain workout</div>
+    <h2>Puzzle Transmission</h2>
+    <p>Three challenges. Three different ways to think. One curious mind.</p>
+
+    <div class="puzzle-intro">
+      <h3>Today's transmission</h3>
+      <p>Mote has been working on these all morning. He seems suspiciously pleased with himself.</p>
+    </div>
+
+    <div class="puzzle-progress">
+      <strong id="puzzle-progress">0 of 3 completed</strong>
+      <div class="progress-track">
+        <div id="puzzle-progress-bar" style="width:0%"></div>
+      </div>
+    </div>
+
+    <div class="puzzle-card">
+      <div class="kicker">Challenge 01 · Logic</div>
+      <h3>The Observatory Mystery</h3>
+      <p>Three researchers — Ada, Ben, and Cleo — each observed a different celestial object: a comet, a nebula, or a planet.</p>
+      <p>Use these clues:</p>
+      <ol>
+        <li>Ada did not observe the comet.</li>
+        <li>Ben observed neither the planet nor the comet.</li>
+        <li>Cleo did not observe the nebula.</li>
+      </ol>
+      <p><strong>What did each researcher observe?</strong></p>
+
+      <label>Ada</label>
+      <select id="ada">
+        <option value="">Choose an object</option>
+        <option>Comet</option>
+        <option>Nebula</option>
+        <option>Planet</option>
+      </select>
+
+      <label>Ben</label>
+      <select id="ben">
+        <option value="">Choose an object</option>
+        <option>Comet</option>
+        <option>Nebula</option>
+        <option>Planet</option>
+      </select>
+
+      <label>Cleo</label>
+      <select id="cleo">
+        <option value="">Choose an object</option>
+        <option>Comet</option>
+        <option>Nebula</option>
+        <option>Planet</option>
+      </select>
+
+      <button class="action" onclick="checkObservatory()">Submit solution</button>
+      <button class="back" onclick="showPuzzleHint(1)">Ask Mote for a hint</button>
+      <p id="observatory-feedback" aria-live="polite"></p>
+    </div>
+
+    <div class="puzzle-card">
+      <div class="kicker">Challenge 02 · Knowledge Vault</div>
+      <h3>The Physiology Files</h3>
+      <p>A person moves from sea level to a high-altitude environment. Over time, their kidneys increase erythropoietin production.</p>
+      <p><strong>Which change does erythropoietin primarily stimulate?</strong></p>
+
+      <div class="puzzle-options">
+        <button class="puzzle-option" onclick="answerKnowledge('a')">A. Increased platelet production</button>
+        <button class="puzzle-option" onclick="answerKnowledge('b')">B. Increased red blood cell production</button>
+        <button class="puzzle-option" onclick="answerKnowledge('c')">C. Increased plasma albumin production</button>
+        <button class="puzzle-option" onclick="answerKnowledge('d')">D. Increased neutrophil production</button>
+      </div>
+
+      <p id="knowledge-feedback" aria-live="polite"></p>
+    </div>
+
+    <div class="puzzle-card">
+      <div class="kicker">Challenge 03 · The Wild Card</div>
+      <h3>The Strange Signal</h3>
+      <p>I can travel around the world while staying in one corner. I can carry a message without speaking. What am I?</p>
+
+      <input id="wild-answer" type="text" placeholder="Enter your answer">
+      <button class="action" onclick="checkWildCard()">Submit answer</button>
+      <button class="back" onclick="showPuzzleHint(3)">Ask Mote for a hint</button>
+      <p id="wild-feedback" aria-live="polite"></p>
+    </div>
+
+    <div class="puzzle-results">
+      <h3>Transmission results</h3>
+      <p id="puzzle-score">Complete all three challenges to see your results.</p>
+    </div>
+  </div>
+</section>
   <section id="map" class="page">
     <button class="back" onclick="showPage('home')">← Front page</button>
     <div class="article"><div class="kicker">Mote's Travels</div><h2>Exploration Map</h2><p>Current location: The Little Spaceship.</p><p>Next destination: The Nebula Gardens.</p><p class="small-note">More destinations will appear as Mote explores.</p></div>
