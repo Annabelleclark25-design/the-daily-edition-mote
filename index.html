@@ -504,6 +504,136 @@ function saveJournal() {
   localStorage.setItem("moteJournal", document.getElementById("journalText").value);
   document.getElementById("saved").textContent = "Entry saved. Mote says thank you.";
 }
+
+// MOTE'S PUZZLE TRANSMISSION
+const puzzleState = {
+  solved: {
+    logic: false,
+    knowledge: false,
+    wild: false
+  },
+  score: 0,
+  hintsUsed: {
+    logic: false,
+    wild: false
+  }
+};
+
+function updatePuzzleProgress() {
+  const completed = Object.values(puzzleState.solved).filter(Boolean).length;
+
+  document.getElementById("puzzle-progress").textContent =
+    `${completed} of 3 completed`;
+
+  document.getElementById("puzzle-progress-bar").style.width =
+    `${(completed / 3) * 100}%`;
+
+  document.getElementById("puzzle-score").textContent =
+    completed === 3
+      ? `Transmission complete! You scored ${puzzleState.score} out of 30 points. Excellent work!`
+      : `Current score: ${puzzleState.score} / 30 points. Keep going!`;
+}
+
+function completePuzzle(type, feedbackId, explanation) {
+  if (puzzleState.solved[type]) return;
+
+  puzzleState.solved[type] = true;
+  puzzleState.score += puzzleState.hintsUsed[type] ? 5 : 10;
+
+  document.getElementById(feedbackId).textContent =
+    "✓ Correct! " + explanation;
+
+  updatePuzzleProgress();
+}
+
+function checkObservatory() {
+  if (puzzleState.solved.logic) return;
+
+  const ada = document.getElementById("ada").value;
+  const ben = document.getElementById("ben").value;
+  const cleo = document.getElementById("cleo").value;
+  const feedback = document.getElementById("observatory-feedback");
+
+  if (!ada || !ben || !cleo) {
+    feedback.textContent = "Mote says: You need to assign all three objects first!";
+    return;
+  }
+
+  if (new Set([ada, ben, cleo]).size !== 3) {
+    feedback.textContent = "Each researcher observed a different object. Try again!";
+    return;
+  }
+
+  if (ada === "Planet" && ben === "Nebula" && cleo === "Comet") {
+    completePuzzle(
+      "logic",
+      "observatory-feedback",
+      "Ada observed the planet, Ben the nebula, and Cleo the comet. Ben had to observe the nebula because he could observe neither of the other objects!"
+    );
+  } else {
+    feedback.textContent =
+      "Not quite! Revisit the clues and see which researcher has the fewest possibilities.";
+  }
+}
+
+function answerKnowledge(answer) {
+  if (puzzleState.solved.knowledge) return;
+
+  const feedback = document.getElementById("knowledge-feedback");
+
+  if (answer === "b") {
+    completePuzzle(
+      "knowledge",
+      "knowledge-feedback",
+      "Erythropoietin (EPO), produced primarily by the kidneys, stimulates red blood cell production in the bone marrow. This helps improve oxygen-carrying capacity at high altitude."
+    );
+  } else {
+    feedback.textContent =
+      "Not quite! Think about which blood component carries oxygen.";
+  }
+}
+
+function checkWildCard() {
+  if (puzzleState.solved.wild) return;
+
+  const answer = document.getElementById("wild-answer").value
+    .trim()
+    .toLowerCase()
+    .replace(/[.!?]/g, "");
+
+  if (answer === "stamp" || answer === "postage stamp") {
+    completePuzzle(
+      "wild",
+      "wild-feedback",
+      "A postage stamp stays in the corner of an envelope while the envelope travels around the world carrying a message!"
+    );
+  } else {
+    document.getElementById("wild-feedback").textContent =
+      "Not quite! Think of something small that helps letters travel.";
+  }
+}
+
+function showPuzzleHint(number) {
+  const hints = {
+    1: "Mote's hint: Ben has only one possible object. Start with him, then eliminate that object from the other two researchers.",
+    3: "Mote's hint: You might find one on an envelope!"
+  };
+
+  const feedbackIds = {
+    1: "observatory-feedback",
+    3: "wild-feedback"
+  };
+
+  const type = number === 1 ? "logic" : "wild";
+
+  if (puzzleState.solved[type]) return;
+
+  puzzleState.hintsUsed[type] = true;
+
+  document.getElementById(feedbackIds[number]).textContent = hints[number];
+}
+
+  
 </script>
 </body>
 </html>
