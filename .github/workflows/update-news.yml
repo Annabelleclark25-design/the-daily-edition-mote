@@ -2,8 +2,8 @@ name: Update Mote's Daily Edition
 
 on:
   schedule:
-    # Check hourly; publish only during the 6 AM America/Chicago hour.
-    - cron: "0 * * * *"
+    # 11:00 and 12:00 UTC cover 6 AM Central across daylight-saving changes.
+    - cron: "0 11,12 * * *"
   workflow_dispatch:
 
 permissions:
