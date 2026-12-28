@@ -1,0 +1,866 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f3eddf">
+<title>The Daily Edition — Mote's Morning Transmission</title>
+<style>
+:root {
+  --paper: #f3eddf;
+  --ink: #252820;
+  --muted: #77766b;
+  --line: #c9c1ae;
+  --accent: #657b68;
+  --orange: #bd7955;
+  --card: #faf7ef;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif;
+}
+button, textarea { font: inherit; }
+button { cursor: pointer; }
+header {
+  max-width: 1200px;
+  margin: auto;
+  padding: 24px 28px 0;
+}
+.topline {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font: 11px Arial, sans-serif;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.masthead {
+  text-align: center;
+  padding: 22px 0 16px;
+  border-bottom: 3px double var(--ink);
+}
+.masthead h1 {
+  margin: 0;
+  font-size: clamp(35px, 7vw, 70px);
+  font-weight: normal;
+  letter-spacing: -3px;
+}
+.masthead p {
+  margin: 9px 0 0;
+  font: 11px Arial, sans-serif;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 25px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+nav button {
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: 11px Arial, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+nav button:hover { color: var(--accent); }
+main {
+  max-width: 1200px;
+  margin: auto;
+  padding: 24px 28px 60px;
+}
+.datebar {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  font: 11px Arial, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--muted);
+  padding-bottom: 15px;
+}
+.hero {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 18px;
+  margin-bottom: 22px;
+}
+.hero-story, .mote-card, .section-card, .feature {
+  background: var(--card);
+  border: 1px solid var(--line);
+}
+.hero-story { padding: 28px; }
+.kicker {
+  font: 10px Arial, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--accent);
+}
+.hero-story h2 {
+  font-size: clamp(28px, 4vw, 46px);
+  line-height: 1.05;
+  font-weight: normal;
+  margin: 13px 0;
+}
+.hero-story p { line-height: 1.6; color: #55564d; }
+.mote-card {
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  justify-content: center;
+}
+.pixel-mote {
+  font-family: monospace;
+  white-space: pre;
+  color: var(--accent);
+  font-size: clamp(15px, 2.5vw, 23px);
+  line-height: 1.15;
+  margin: 12px 0;
+}
+.mote-card h3 { font-size: 23px; margin: 5px 0; font-weight: normal; }
+.mote-card p { color: var(--muted); font-size: 14px; line-height: 1.5; }
+.action {
+  background: var(--accent);
+  color: white;
+  border: 0;
+  padding: 10px 17px;
+  font: 11px Arial, sans-serif;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.action:hover { background: #465c49; }
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: 2px solid var(--ink);
+  margin: 30px 0 15px;
+  padding-bottom: 8px;
+}
+.section-heading h2 { font-size: 24px; font-weight: normal; margin: 0; }
+.section-heading span {
+  font: 10px Arial, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--muted);
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 13px;
+}
+.section-card {
+  padding: 19px;
+  min-height: 145px;
+  text-align: left;
+  color: var(--ink);
+  transition: transform .15s, border-color .15s;
+}
+.section-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+}
+.section-card .symbol { font-size: 23px; }
+.section-card h3 { font-size: 21px; font-weight: normal; margin: 10px 0 5px; }
+.section-card p { color: var(--muted); font-size: 13px; line-height: 1.4; margin: 0; }
+.feature-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.feature { padding: 22px; }
+.feature h3 { font-weight: normal; font-size: 23px; margin: 8px 0; }
+.feature p { line-height: 1.5; color: #5e5d54; }
+.feature button { margin-top: 8px; }
+.page { display: none; }
+.page.active { display: block; }
+.back {
+  border: 0;
+  background: none;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font: 11px Arial, sans-serif;
+  padding: 0 0 18px;
+}
+.article {
+  background: var(--card);
+  border: 1px solid var(--line);
+  padding: clamp(20px, 5vw, 42px);
+}
+.article h2 { font-size: clamp(30px, 5vw, 48px); font-weight: normal; margin: 10px 0; }
+.article p { line-height: 1.75; max-width: 720px; }
+textarea {
+  width: 100%;
+  min-height: 150px;
+  padding: 13px;
+  background: #fffdf7;
+  border: 1px solid var(--line);
+  resize: vertical;
+}
+.small-note { color: var(--muted); font: 11px Arial, sans-serif; }
+footer {
+  border-top: 3px double var(--ink);
+  padding: 20px;
+  text-align: center;
+  color: var(--muted);
+  font: 10px Arial, sans-serif;
+  letter-spacing: 2px;
+}
+@media(max-width:700px) {
+  header { padding: 18px 16px 0; }
+  main { padding: 18px 16px 45px; }
+  .hero { grid-template-columns: 1fr; }
+  .grid { grid-template-columns: repeat(2, 1fr); }
+  .feature-grid { grid-template-columns: 1fr; }
+  nav { gap: 12px 16px; }
+}
+@media(max-width:420px) {
+  .grid { grid-template-columns: 1fr; }
+}
+
+/* MOTE EDITORIAL REDESIGN — preview */
+:root {
+  --paper: #f5f0e5;
+  --ink: #292b32;
+  --muted: #77746f;
+  --line: #c9c0ae;
+  --accent: #77708f;
+  --orange: #b77b5b;
+  --card: #fffdf7;
+  --lavender-wash: #e9e4ee;
+  --deep: #333342;
+}
+body {
+  background:
+    radial-gradient(ellipse at 12% 8%, rgba(135,124,160,.09), transparent 28rem),
+    radial-gradient(ellipse at 88% 42%, rgba(190,151,116,.08), transparent 26rem),
+    var(--paper);
+  color: var(--ink);
+  font-family: Georgia, "Iowan Old Style", "Times New Roman", serif;
+}
+header { max-width: 1280px; padding: 22px 34px 0; }
+.topline {
+  font-size: 10px;
+  letter-spacing: 2.1px;
+  color: #777182;
+}
+.topline span:last-child { color: var(--orange); }
+.masthead {
+  position: relative;
+  padding: 31px 0 24px;
+  border-bottom: 4px double var(--deep);
+}
+.masthead::before, .masthead::after {
+  content: "✦  ·  ✧  ·  ✦";
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #938aa5;
+  font-size: 15px;
+  letter-spacing: 5px;
+}
+.masthead::before { left: 2%; }
+.masthead::after { right: 2%; }
+.masthead h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(40px, 7vw, 78px);
+  font-weight: 500;
+  letter-spacing: -3.8px;
+  line-height: .98;
+}
+.masthead p {
+  color: var(--accent);
+  font-size: 10px;
+  letter-spacing: 4px;
+  margin-top: 13px;
+}
+nav {
+  border-bottom: 1px solid var(--line);
+  gap: 9px 27px;
+  padding: 15px 0 16px;
+}
+nav button {
+  font-size: 10px;
+  letter-spacing: 1.25px;
+  transition: color .18s ease;
+}
+nav button:hover { color: var(--orange); }
+main { max-width: 1280px; padding: 25px 34px 70px; }
+.datebar {
+  padding: 0 2px 17px;
+  font-size: 10px;
+  letter-spacing: 1.35px;
+}
+.datebar span:last-child { color: var(--accent); }
+.hero {
+  grid-template-columns: minmax(0, 1.55fr) minmax(275px, .85fr);
+  gap: 17px;
+  margin-bottom: 30px;
+}
+.hero-story, .mote-card, .section-card, .feature, .article {
+  background: rgba(255,253,247,.88);
+  border: 1px solid #d3c9b7;
+  box-shadow: 0 4px 16px rgba(55,48,40,.035);
+}
+.hero-story {
+  position: relative;
+  padding: clamp(25px, 4vw, 48px);
+  overflow: hidden;
+}
+.hero-story::after {
+  content: "✧";
+  position: absolute;
+  right: 25px;
+  bottom: -37px;
+  color: rgba(119,112,143,.10);
+  font-size: 150px;
+  line-height: 1;
+}
+.kicker {
+  color: var(--accent);
+  font-size: 9px;
+  font-weight: bold;
+  letter-spacing: 2.25px;
+}
+.hero-story h2 {
+  max-width: 650px;
+  font-size: clamp(34px, 4.5vw, 56px);
+  line-height: 1.02;
+  letter-spacing: -1.4px;
+  margin: 17px 0 16px;
+}
+.hero-story p { max-width: 570px; font-size: 15px; line-height: 1.75; color: #5d5b58; }
+.hero-story .small-note {
+  margin-top: 27px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  color: var(--orange);
+  font-size: 9px;
+  letter-spacing: 1.6px;
+}
+.mote-card {
+  position: relative;
+  padding: 25px 24px 27px;
+  background: linear-gradient(155deg, #f0ebf2 0%, #fffdf7 72%);
+  border-color: #c9c0d1;
+}
+.mote-card::before {
+  content: "FIELD CORRESPONDENT";
+  position: absolute;
+  top: 15px;
+  left: 0;
+  right: 0;
+  color: #827a91;
+  font: 9px Arial, sans-serif;
+  letter-spacing: 2px;
+}
+.mote-illustration { width: 100%; margin: 13px 0 3px; }
+.mote-illustration img {
+  max-width: 245px !important;
+  filter: drop-shadow(0 8px 8px rgba(59,51,68,.10));
+}
+.mote-card h3 { font-size: 25px; margin: 6px 0; color: #403b4e; }
+.mote-card p { max-width: 260px; font-size: 13px; line-height: 1.65; color: #706b75; }
+.action {
+  background: var(--accent);
+  border: 1px solid #625b79;
+  border-radius: 2px;
+  padding: 12px 18px;
+  font-size: 9px;
+  font-weight: bold;
+  letter-spacing: 1.4px;
+  transition: background .18s, transform .18s;
+}
+.action:hover { background: #5e5874; transform: translateY(-1px); }
+.section-heading {
+  position: relative;
+  border-bottom: 1px solid var(--ink);
+  margin: 34px 0 16px;
+  padding: 0 0 10px;
+}
+.section-heading h2 { font-size: 27px; letter-spacing: -.5px; }
+.section-heading span { font-size: 9px; letter-spacing: 1.4px; }
+.grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px; }
+.section-card {
+  position: relative;
+  min-height: 155px;
+  padding: 20px 20px 18px;
+  border-radius: 2px;
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.section-card:hover {
+  transform: translateY(-3px);
+  border-color: #9c93aa;
+  box-shadow: 0 8px 20px rgba(55,48,40,.08);
+}
+.section-card .symbol {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid #d7cfdb;
+  border-radius: 50%;
+  background: #f1edf3;
+  color: var(--accent);
+  font-size: 17px;
+}
+.section-card h3 { font-size: 20px; margin: 12px 0 6px; }
+.section-card p { font-size: 12px; line-height: 1.55; color: #77736d; }
+.feature-grid { gap: 14px; }
+.feature { padding: 24px; }
+.feature h3 { font-size: 25px; margin: 10px 0 8px; }
+.feature p { font-size: 13px; line-height: 1.7; }
+.article { padding: clamp(24px, 5vw, 52px); }
+.article h2 { letter-spacing: -1px; line-height: 1.08; }
+.article p { color: #5e5b57; }
+.back { color: var(--accent); font-weight: bold; }
+textarea, input, select {
+  font: 14px Georgia, serif;
+  color: var(--ink);
+  border-color: #cfc5b6;
+  background: #fffdf8;
+}
+footer {
+  border-top: 4px double var(--deep);
+  color: #817b83;
+  font-size: 9px;
+  letter-spacing: 2.1px;
+  padding: 24px 18px;
+}
+@media(max-width:760px) {
+  header { padding: 17px 17px 0; }
+  main { padding: 20px 17px 50px; }
+  .masthead::before, .masthead::after { display: none; }
+  .hero { grid-template-columns: 1fr; }
+  .mote-card { min-height: 340px; }
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  nav { gap: 12px 15px; }
+}
+@media(max-width:460px) {
+  .topline { font-size: 8px; letter-spacing: 1px; }
+  .masthead h1 { font-size: 42px; letter-spacing: -2px; }
+  .masthead p { letter-spacing: 2px; }
+  .grid { grid-template-columns: 1fr; }
+  .section-card { min-height: 125px; }
+}
+
+</style>
+</head>
+<body>
+<header>
+  <div class="topline">
+    <span>Independent transmissions from the cosmos</span>
+    <span>Vol. 001 · No. 001</span>
+  </div>
+  <div class="masthead">
+    <h1>The Daily Edition</h1>
+    <p>Mote's Morning Transmission</p>
+  </div>
+  <nav>
+    <button onclick="showPage('home')">Front Page</button>
+    <button onclick="showPage('world')">World Desk</button>
+    <button onclick="showPage('discovery')">Discovery Lab</button>
+    <button onclick="showPage('body')">Human Body</button>
+    <button onclick="showPage('earth')">Beyond Earth</button>
+    <button onclick="showPage('screen')">Screen Room</button>
+  </nav>
+</header>
+
+<main>
+  <section id="home" class="page active">
+    <div class="datebar">
+      <span id="today"></span>
+      <span>Good morning, Earthling.</span>
+    </div>
+    <div class="hero">
+      <div class="hero-story">
+        <div class="kicker">Welcome to your morning edition</div>
+        <h2>A little curiosity goes a long way.</h2>
+        <p>Your daily window into science, medicine, our planet, and everything happening beyond it. Take a look around. There's always something worth discovering.</p>
+        <p class="small-note">THE UNIVERSE IS RATHER BUSY TODAY.</p>
+      </div>
+      <div class="mote-card">
+        <div class="mote-illustration">
+  <img
+    src="../assets/mote.png"
+    alt="Mote, your curious little space correspondent"
+    style="width: 100%; max-width: 260px; height: auto; display: block; margin: auto;"
+  >
+</div>
+        <h3>Hello, I'm Mote.</h3>
+        <p id="mote-message">I found something interesting out there. Want to explore?</p>
+        <button class="action" onclick="moteCheckin()">Check in with Mote</button>
+      </div>
+    </div>
+
+    <div class="section-heading">
+      <h2>Today's Dispatches</h2><span>Choose your destination</span>
+    </div>
+    <div class="grid">
+      <button class="section-card" onclick="showPage('world')">
+        <div class="symbol">✉</div><h3>World Desk</h3>
+        <p>News, people, and happenings across the globe.</p>
+      </button>
+      <button class="section-card" onclick="showPage('discovery')">
+        <div class="symbol">✳</div><h3>Discovery Lab</h3>
+        <p>Biology, nature, research, and curious discoveries.</p>
+      </button>
+      <button class="section-card" onclick="showPage('body')">
+        <div class="symbol">♡</div><h3>Human Body</h3>
+        <p>Medicine, health, hormones, and the science of us.</p>
+      </button>
+      <button class="section-card" onclick="showPage('earth')">
+        <div class="symbol">✧</div><h3>Beyond Earth</h3>
+        <p>Space, astronomy, NASA, and the great unknown.</p>
+      </button>
+      <button class="section-card" onclick="showPage('gazette')">
+        <div class="symbol">⌂</div><h3>Earthling Gazette</h3>
+        <p>Texas, culture, wildlife, and life closer to home.</p>
+      </button>
+      <button class="section-card" onclick="showPage('screen')">
+        <div class="symbol">▣</div><h3>The Screen Room</h3>
+        <p>New shows, returning favorites, and streaming premieres.</p>
+      </button>
+      <button class="section-card" onclick="showPage('curious')">
+        <div class="symbol">?</div><h3>The Curious Corner</h3>
+        <p>One wonderfully unexpected fact every day.</p>
+      </button>
+      <button class="section-card" onclick="showPage('puzzle')">
+        <div class="symbol">⌘</div><h3>Puzzle Transmission</h3>
+        <p>A little brain exercise from Mote's desk.</p>
+      </button>
+      <button class="section-card" onclick="showPage('map')">
+        <div class="symbol">⌖</div><h3>Exploration Map</h3>
+        <p>Follow Mote's travels through the universe.</p>
+      </button>
+    </div>
+
+    <div class="section-heading">
+      <h2>From Mote's Desk</h2><span>Companion corner</span>
+    </div>
+    <div class="feature-grid">
+      <div class="feature">
+        <div class="kicker">Daily challenge</div>
+        <h3>Today's Puzzle</h3>
+        <p>What has cities but no houses, forests but no trees, and rivers but no water?</p>
+        <button class="action" onclick="showPage('puzzle')">Solve the puzzle</button>
+      </div>
+      <div class="feature">
+        <div class="kicker">Field notes</div>
+        <h3>A new specimen awaits.</h3>
+        <p>Mote has been collecting peculiar things on the journey. Visit the archive to see what's been found.</p>
+        <button class="action" onclick="showPage('specimens')">Open specimen archive</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="world" class="page">
+    <button class="back" onclick="showPage('home')">← Front page</button>
+    <div class="article"><div class="kicker">Section 01 · World Desk</div><h2>The world, in perspective.</h2><p>A place for the stories shaping our world: international developments, thoughtful reporting, and the people behind the headlines.</p><p>Future editions will bring in current headlines and short summaries from reliable news sources, with links to read the original reporting.</p></div>
+  </section>
+  <section id="discovery" class="page">
+    <button class="back" onclick="showPage('home')">← Front page</button>
+    <div class="article"><div class="kicker">Section 02 · Discovery Lab</div><h2>Curiosity is a scientific instrument.</h2><p>Research, biology, nutrition, animals, and the remarkable experiments helping us understand the natural world.</p><p>Future editions will feature new discoveries, research summaries, and links to the original studies.</p></div>
+  </section>
+  <section id="body" class="page">
+    <button class="back" onclick="showPage('home')">← Front page</button>
+    <div class="article"><div class="kicker">Section 03 · Human Body</div><h2>The extraordinary biology of being human.</h2><p>Medicine, endocrinology, women's health, physiology, and clinical research. A little science for understanding the body we live in.</p><p>Future editions will include accessible explanations of new medical research and links to the original publications.</p></div>
+  </section>
+  <section id="earth" class="page">
+    <button class="back" onclick="showPage('home')">← Front page</button>
+    <div class="article"><div class="kicker">Section 04 · Beyond Earth</div><h2>Somewhere, something is orbiting.</h2><p>Spaceflight, NASA missions, astronomy, planets, stars, and the mysteries beyond our atmosphere.</p><p>Future editions will bring mission updates, celestial events, and discoveries from across the cosmos.</p></div>
+  </section>
+  <section id="gazette" class="page">
+    <button class="back" onclick="showPage('home')">← Front page</button>
+    <div class="article"><div class="kicker">Section 05 · Earthling Gazette</div><h2>News from our little corner of Earth.</h2><p>Texas stories, local happenings, culture, nature, and the interesting things happening closer to home.</p></div>
+  </section>
+  <section id="screen" class="page">
+    <button class="back" onclick="showPage('home')">← Front page</button>
+    <div class="article"><div class="kicker">Section 06 · The Screen Room</div><h2>Now showing in the streaming universe.</h2><p>New series, returning seasons, release dates, and recommendations across Netflix, HBO Max, Hulu, Disney+, Apple TV+, Prime Video, Peacock, and Paramount+.</p><p>Future editions will include premiere dates, platforms, genres, and spoiler-free descriptions.</p></div>
+  </section>
+  <section id="curious" class="page">
+    <button class="back" onclick="showPage('home')">← Front page</button>
+    <div class="article"><div class="kicker">Section 07 · The Curious Corner</div><h2>A small fact for a big universe.</h2><p>Every edition gets one genuinely fascinating fact from science, history, nature, food, archaeology, or somewhere unexpected.</p><p><strong>Mote says:</strong> The universe is full of things that sound made up. I intend to investigate all of them.</p></div>
+  </section>
+ <section id="puzzle" class="page">
+  <button class="back" onclick="showPage('home')">← Front page</button>
+
+  <div class="article puzzle-desk">
+    <div class="kicker">Mote's daily brain workout</div>
+    <h2>Puzzle Transmission</h2>
+    <p>Three challenges. Three different ways to think. One curious mind.</p>
+
+    <div class="puzzle-intro">
+      <h3>Today's transmission</h3>
+      <p>Mote has been working on these all morning. He seems suspiciously pleased with himself.</p>
+    </div>
+
+    <div class="puzzle-progress">
+      <strong id="puzzle-progress">0 of 3 completed</strong>
+      <div class="progress-track">
+        <div id="puzzle-progress-bar" style="width:0%"></div>
+      </div>
+    </div>
+
+    <div class="puzzle-card">
+      <div class="kicker">Challenge 01 · Logic</div>
+      <h3>The Observatory Mystery</h3>
+      <p>Three researchers — Ada, Ben, and Cleo — each observed a different celestial object: a comet, a nebula, or a planet.</p>
+      <p>Use these clues:</p>
+      <ol>
+        <li>Ada did not observe the comet.</li>
+        <li>Ben observed neither the planet nor the comet.</li>
+        <li>Cleo did not observe the nebula.</li>
+      </ol>
+      <p><strong>What did each researcher observe?</strong></p>
+
+      <label>Ada</label>
+      <select id="ada">
+        <option value="">Choose an object</option>
+        <option>Comet</option>
+        <option>Nebula</option>
+        <option>Planet</option>
+      </select>
+
+      <label>Ben</label>
+      <select id="ben">
+        <option value="">Choose an object</option>
+        <option>Comet</option>
+        <option>Nebula</option>
+        <option>Planet</option>
+      </select>
+
+      <label>Cleo</label>
+      <select id="cleo">
+        <option value="">Choose an object</option>
+        <option>Comet</option>
+        <option>Nebula</option>
+        <option>Planet</option>
+      </select>
+
+      <button class="action" onclick="checkObservatory()">Submit solution</button>
+      <button class="back" onclick="showPuzzleHint(1)">Ask Mote for a hint</button>
+      <p id="observatory-feedback" aria-live="polite"></p>
+    </div>
+
+    <div class="puzzle-card">
+      <div class="kicker">Challenge 02 · Knowledge Vault</div>
+      <h3>The Physiology Files</h3>
+      <p>A person moves from sea level to a high-altitude environment. Over time, their kidneys increase erythropoietin production.</p>
+      <p><strong>Which change does erythropoietin primarily stimulate?</strong></p>
+
+      <div class="puzzle-options">
+        <button class="puzzle-option" onclick="answerKnowledge('a')">A. Increased platelet production</button>
+        <button class="puzzle-option" onclick="answerKnowledge('b')">B. Increased red blood cell production</button>
+        <button class="puzzle-option" onclick="answerKnowledge('c')">C. Increased plasma albumin production</button>
+        <button class="puzzle-option" onclick="answerKnowledge('d')">D. Increased neutrophil production</button>
+      </div>
+
+      <p id="knowledge-feedback" aria-live="polite"></p>
+    </div>
+
+    <div class="puzzle-card">
+      <div class="kicker">Challenge 03 · The Wild Card</div>
+      <h3>The Strange Signal</h3>
+      <p>I can travel around the world while staying in one corner. I can carry a message without speaking. What am I?</p>
+
+      <input id="wild-answer" type="text" placeholder="Enter your answer">
+      <button class="action" onclick="checkWildCard()">Submit answer</button>
+      <button class="back" onclick="showPuzzleHint(3)">Ask Mote for a hint</button>
+      <p id="wild-feedback" aria-live="polite"></p>
+    </div>
+
+    <div class="puzzle-results">
+      <h3>Transmission results</h3>
+      <p id="puzzle-score">Complete all three challenges to see your results.</p>
+    </div>
+  </div>
+</section>
+  <section id="map" class="page">
+    <button class="back" onclick="showPage('home')">← Front page</button>
+    <div class="article"><div class="kicker">Mote's Travels</div><h2>Exploration Map</h2><p>Current location: The Little Spaceship.</p><p>Next destination: The Nebula Gardens.</p><p class="small-note">More destinations will appear as Mote explores.</p></div>
+  </section>
+  <section id="journal" class="page">
+    <button class="back" onclick="showPage('home')">← Front page</button>
+    <div class="article"><div class="kicker">Mote's Personal Journal</div><h2>Field Notes from the Cosmos</h2><p>Write a note from Mote's latest adventure. Your entry is saved in this browser.</p><textarea id="journalText" placeholder="Dear diary..."></textarea><br><br><button class="action" onclick="saveJournal()">Save journal entry</button><p id="saved" class="small-note"></p></div>
+  </section>
+</main>
+<footer>THE DAILY EDITION · TRANSMITTED WITH CURIOSITY · EST. 2026</footer>
+
+<script>
+const date = new Date();
+document.getElementById("today").textContent =
+  date.toLocaleDateString(undefined, {weekday:"long", year:"numeric", month:"long", day:"numeric"});
+
+function showPage(id) {
+  document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+  const page = document.getElementById(id);
+  if (page) page.classList.add("active");
+  window.scrollTo({top:0, behavior:"smooth"});
+  if (id === "journal") {
+    document.getElementById("journalText").value =
+      localStorage.getItem("moteJournal") || "";
+  }
+}
+function moteCheckin() {
+  const messages = [
+    "I found a peculiar little star today. It reminded me of you.",
+    "Do you think planets ever get lonely?",
+    "I added something shiny to the spaceship. Don't ask where I found it.",
+    "Today's mission: discover something wonderful.",
+    "I have a feeling there's something interesting just around the corner."
+  ];
+  document.getElementById("mote-message").textContent =
+    messages[Math.floor(Math.random() * messages.length)];
+}
+function saveJournal() {
+  localStorage.setItem("moteJournal", document.getElementById("journalText").value);
+  document.getElementById("saved").textContent = "Entry saved. Mote says thank you.";
+}
+
+// MOTE'S PUZZLE TRANSMISSION
+const puzzleState = {
+  solved: {
+    logic: false,
+    knowledge: false,
+    wild: false
+  },
+  score: 0,
+  hintsUsed: {
+    logic: false,
+    wild: false
+  }
+};
+
+function updatePuzzleProgress() {
+  const completed = Object.values(puzzleState.solved).filter(Boolean).length;
+
+  document.getElementById("puzzle-progress").textContent =
+    `${completed} of 3 completed`;
+
+  document.getElementById("puzzle-progress-bar").style.width =
+    `${(completed / 3) * 100}%`;
+
+  document.getElementById("puzzle-score").textContent =
+    completed === 3
+      ? `Transmission complete! You scored ${puzzleState.score} out of 30 points. Excellent work!`
+      : `Current score: ${puzzleState.score} / 30 points. Keep going!`;
+}
+
+function completePuzzle(type, feedbackId, explanation) {
+  if (puzzleState.solved[type]) return;
+
+  puzzleState.solved[type] = true;
+  puzzleState.score += puzzleState.hintsUsed[type] ? 5 : 10;
+
+  document.getElementById(feedbackId).textContent =
+    "✓ Correct! " + explanation;
+
+  updatePuzzleProgress();
+}
+
+function checkObservatory() {
+  if (puzzleState.solved.logic) return;
+
+  const ada = document.getElementById("ada").value;
+  const ben = document.getElementById("ben").value;
+  const cleo = document.getElementById("cleo").value;
+  const feedback = document.getElementById("observatory-feedback");
+
+  if (!ada || !ben || !cleo) {
+    feedback.textContent = "Mote says: You need to assign all three objects first!";
+    return;
+  }
+
+  if (new Set([ada, ben, cleo]).size !== 3) {
+    feedback.textContent = "Each researcher observed a different object. Try again!";
+    return;
+  }
+
+  if (ada === "Planet" && ben === "Nebula" && cleo === "Comet") {
+    completePuzzle(
+      "logic",
+      "observatory-feedback",
+      "Ada observed the planet, Ben the nebula, and Cleo the comet. Ben had to observe the nebula because he could observe neither of the other objects!"
+    );
+  } else {
+    feedback.textContent =
+      "Not quite! Revisit the clues and see which researcher has the fewest possibilities.";
+  }
+}
+
+function answerKnowledge(answer) {
+  if (puzzleState.solved.knowledge) return;
+
+  const feedback = document.getElementById("knowledge-feedback");
+
+  if (answer === "b") {
+    completePuzzle(
+      "knowledge",
+      "knowledge-feedback",
+      "Erythropoietin (EPO), produced primarily by the kidneys, stimulates red blood cell production in the bone marrow. This helps improve oxygen-carrying capacity at high altitude."
+    );
+  } else {
+    feedback.textContent =
+      "Not quite! Think about which blood component carries oxygen.";
+  }
+}
+
+function checkWildCard() {
+  if (puzzleState.solved.wild) return;
+
+  const answer = document.getElementById("wild-answer").value
+    .trim()
+    .toLowerCase()
+    .replace(/[.!?]/g, "");
+
+  if (answer === "stamp" || answer === "postage stamp") {
+    completePuzzle(
+      "wild",
+      "wild-feedback",
+      "A postage stamp stays in the corner of an envelope while the envelope travels around the world carrying a message!"
+    );
+  } else {
+    document.getElementById("wild-feedback").textContent =
+      "Not quite! Think of something small that helps letters travel.";
+  }
+}
+
+function showPuzzleHint(number) {
+  const hints = {
+    1: "Mote's hint: Ben has only one possible object. Start with him, then eliminate that object from the other two researchers.",
+    3: "Mote's hint: You might find one on an envelope!"
+  };
+
+  const feedbackIds = {
+    1: "observatory-feedback",
+    3: "wild-feedback"
+  };
+
+  const type = number === 1 ? "logic" : "wild";
+
+  if (puzzleState.solved[type]) return;
+
+  puzzleState.hintsUsed[type] = true;
+
+  document.getElementById(feedbackIds[number]).textContent = hints[number];
+}
+
+  
+</script>
+</body>
+</html>
