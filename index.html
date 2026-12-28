@@ -220,6 +220,14 @@ footer {
   font: 10px Arial, sans-serif;
   letter-spacing: 2px;
 }
+.daily-briefing { margin: 24px 0 30px; }
+.news-feed { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
+.news-item { background: var(--card); border: 1px solid var(--line); padding: 17px; }
+.news-item .news-meta { font: 10px Arial,sans-serif; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); }
+.news-item h3 { font-size: 20px; font-weight: normal; line-height: 1.2; margin: 9px 0; }
+.news-item p { color: #5e5d54; font-size: 13px; line-height: 1.5; }
+.news-item a { color: var(--accent); font: 11px Arial,sans-serif; letter-spacing: 1px; text-transform: uppercase; }
+@media(max-width:700px) { .news-feed { grid-template-columns: 1fr; } }
 @media(max-width:700px) {
   header { padding: 18px 16px 0; }
   main { padding: 18px 16px 45px; }
@@ -259,6 +267,11 @@ footer {
       <span id="today"></span>
       <span>Good morning, Earthling.</span>
     </div>
+    <section class="daily-briefing" aria-live="polite">
+      <div class="section-heading"><h2>Today's Edition</h2><span id="edition-updated">Morning briefing</span></div>
+      <div id="news-feed" class="news-feed"><p class="small-note">Mote is gathering today's dispatches…</p></div>
+    </section>
+
     <div class="hero">
       <div class="hero-story">
         <div class="kicker">Welcome to your morning edition</div>
@@ -478,6 +491,30 @@ footer {
 const date = new Date();
 document.getElementById("today").textContent =
   date.toLocaleDateString(undefined, {weekday:"long", year:"numeric", month:"long", day:"numeric"});
+
+async function loadDailyEdition() {
+  const feed = document.getElementById("news-feed");
+  const stamp = document.getElementById("edition-updated");
+  try {
+    const response = await fetch("data/news.json?updated=" + Date.now());
+    if (!response.ok) throw new Error("Edition not available yet");
+    const edition = await response.json();
+    if (!Array.isArray(edition.stories) || edition.stories.length === 0) {
+      feed.innerHTML = '<p class="small-note">Mote is waiting for the first morning transmission. Check back after the 6 AM Central update.</p>';
+      return;
+    }
+    stamp.textContent = edition.updated
+      ? "Updated " + new Date(edition.updated).toLocaleString(undefined,{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})
+      : "Latest dispatches";
+    feed.innerHTML = edition.stories.map(story => {
+      const safe = value => String(value || "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+      return '<article class="news-item"><div class="news-meta">' + safe(story.category) + ' · ' + safe(story.source) + '</div><h3>' + safe(story.title) + '</h3><p>' + safe(story.summary) + '</p><a href="' + safe(story.url) + '" target="_blank" rel="noopener noreferrer">Read original report ↗</a></article>';
+    }).join("");
+  } catch (error) {
+    feed.innerHTML = '<p class="small-note">Mote could not load the latest edition just yet. Please try again soon.</p>';
+  }
+}
+loadDailyEdition();
 
 function showPage(id) {
   document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
